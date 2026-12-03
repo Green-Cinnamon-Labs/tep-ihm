@@ -1,6 +1,6 @@
 # tep-ihm
 
-Web HMI for the [Tennessee Eastman lab](https://github.com/Green-Cinnamon-Labs/spec-tennessee-eastman). It shows the simulated plant as a live process diagram and, next to it, the verdict of the Kubernetes supervisor. The screen design follows the principles of ANSI/ISA-101.01-2015, published internationally as IEC 63303:2024.
+Web HMI for the [Tennessee Eastman lab](https://github.com/Batchuka/spec-tennessee-eastman). It shows the simulated plant as a live process diagram and, next to it, the verdict of the Kubernetes supervisor. The screen design follows the principles of ANSI/ISA-101.01-2015, published internationally as IEC 63303:2024.
 
 ![Operating screen in normal operation](docs/images/dashboard-normal.png)
 
@@ -41,7 +41,7 @@ The central idea is that a screen in normal operation should be calm. When every
 | Performance: display refresh is not the simulation step | The screen refreshes every 500 ms, independently of the plant step (1 simulated second per tick) and of its speed factor | `STREAM_INTERVAL_MS` |
 | Training | The demo tours show the alarm points and the flow paths with no plant connected | `demo.js` |
 
-The palette and the rules were written in a style guide for this project, based on ISA material presented at a symposium in 2016 ([plan](https://github.com/Green-Cinnamon-Labs/spec-tennessee-eastman/blob/main/docs/issue51_isa101_refactor/plano_mudanca_isa101.md)). The exact colors are a choice of this project, not values from the standard.
+The palette and the rules were written in a style guide for this project, based on ISA material presented at a symposium in 2016 ([plan](https://github.com/Batchuka/spec-tennessee-eastman/blob/main/docs/issue51_isa101_refactor/plano_mudanca_isa101.md)). The exact colors are a choice of this project, not values from the standard.
 
 ### Deviations
 
@@ -72,7 +72,7 @@ flowchart LR
     W["WebSocket<br/>xmeas[41], xmv[12]"] --> N
 ```
 
-Draw.io does not export a uniform structure: a stream, a valve and a sensor are nested differently. `diagram-adapter.js` inspects each element and finds the shape to update, so the animation code only deals with ids and values. The full pipeline is described in [nota_svg_diagram_pipeline.md](https://github.com/Green-Cinnamon-Labs/spec-tennessee-eastman/blob/main/docs/notes/nota_svg_diagram_pipeline.md).
+Draw.io does not export a uniform structure: a stream, a valve and a sensor are nested differently. `diagram-adapter.js` inspects each element and finds the shape to update, so the animation code only deals with ids and values. The full pipeline is described in [nota_svg_diagram_pipeline.md](https://github.com/Batchuka/spec-tennessee-eastman/blob/main/docs/notes/nota_svg_diagram_pipeline.md).
 
 ### Visual encoding
 
@@ -220,7 +220,7 @@ tep-ihm/
 
 ## Further reading
 
-- [ISA-101 change plan](https://github.com/Green-Cinnamon-Labs/spec-tennessee-eastman/blob/main/docs/issue51_isa101_refactor/plano_mudanca_isa101.md): how the previous screen was assessed against the standard, and the steps of the redesign (in Portuguese)
-- [Alarm inventory](https://github.com/Green-Cinnamon-Labs/spec-tennessee-eastman/blob/main/docs/issue51_isa101_refactor/alarmes_tep.md) and [chart redesign](https://github.com/Green-Cinnamon-Labs/spec-tennessee-eastman/blob/main/docs/issue51_etapa4a_refactor/chart_redesign_proposal.md) (in Portuguese)
-- [From Draw.io to the browser](https://github.com/Green-Cinnamon-Labs/spec-tennessee-eastman/blob/main/docs/notes/nota_svg_diagram_pipeline.md) (in Portuguese)
+- [ISA-101 change plan](https://github.com/Batchuka/spec-tennessee-eastman/blob/main/docs/issue51_isa101_refactor/plano_mudanca_isa101.md): how the previous screen was assessed against the standard, and the steps of the redesign (in Portuguese)
+- [Alarm inventory](https://github.com/Batchuka/spec-tennessee-eastman/blob/main/docs/issue51_isa101_refactor/alarmes_tep.md) and [chart redesign](https://github.com/Batchuka/spec-tennessee-eastman/blob/main/docs/issue51_etapa4a_refactor/chart_redesign_proposal.md) (in Portuguese)
+- [From Draw.io to the browser](https://github.com/Batchuka/spec-tennessee-eastman/blob/main/docs/notes/nota_svg_diagram_pipeline.md) (in Portuguese)
 - ANSI/ISA-101.01-2015, *Human Machine Interfaces for Process Automation Systems*; IEC 63303:2024, *Human machine interfaces for process automation systems*
